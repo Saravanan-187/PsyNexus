@@ -1,0 +1,781 @@
+{
+    "math_definition": {
+        "S_text": "negative_roberta_probability * 100",
+        "S_voice": "min(20 + (30 if energy_mean < 0.05 else 0) + (30 if 0 < speech_rate < 3.0 else 0), 100)",
+        "S_emotion": "min((Sad_probability + Fear_probability + Angry_probability) * 100, 100)",
+        "S_final": "clip(0.40*S_text + 0.30*S_emotion + 0.30*S_voice, 0, 100)",
+        "critical_override": "If critical keyword detected, S_final = 95.0"
+    },
+    "weight_sensitivity": [
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 20.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 20.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 20.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 20.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 20.0
+        },
+        {
+            "Input_Text": 50,
+            "Input_Emotion": 50,
+            "Input_Voice": 50,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 50,
+            "Input_Emotion": 50,
+            "Input_Voice": 50,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 50,
+            "Input_Emotion": 50,
+            "Input_Voice": 50,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 50,
+            "Input_Emotion": 50,
+            "Input_Voice": 50,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 50,
+            "Input_Emotion": 50,
+            "Input_Voice": 50,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 80,
+            "Input_Voice": 80,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 80.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 80,
+            "Input_Voice": 80,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 80.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 80,
+            "Input_Voice": 80,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 80.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 80,
+            "Input_Voice": 80,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 80.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 80,
+            "Input_Voice": 80,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 80.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 40.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 44.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 35.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 20,
+            "Input_Voice": 20,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 35.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 80,
+            "Input_Voice": 20,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 40.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 80,
+            "Input_Voice": 20,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 38.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 80,
+            "Input_Voice": 20,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 35.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 80,
+            "Input_Voice": 20,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 80,
+            "Input_Voice": 20,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 35.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 80,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 40.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 80,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 38.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 80,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 35.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 80,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 35.0
+        },
+        {
+            "Input_Text": 20,
+            "Input_Emotion": 20,
+            "Input_Voice": 80,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 60,
+            "Input_Voice": 30,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 56.66
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 60,
+            "Input_Voice": 30,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 59.0
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 60,
+            "Input_Voice": 30,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 62.5
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 60,
+            "Input_Voice": 30,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 57.5
+        },
+        {
+            "Input_Text": 80,
+            "Input_Emotion": 60,
+            "Input_Voice": 30,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 30,
+            "Input_Emotion": 60,
+            "Input_Voice": 80,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 56.67
+        },
+        {
+            "Input_Text": 30,
+            "Input_Emotion": 60,
+            "Input_Voice": 80,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 54.0
+        },
+        {
+            "Input_Text": 30,
+            "Input_Emotion": 60,
+            "Input_Voice": 80,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 30,
+            "Input_Emotion": 60,
+            "Input_Voice": 80,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 57.5
+        },
+        {
+            "Input_Text": 30,
+            "Input_Emotion": 60,
+            "Input_Voice": 80,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 62.5
+        },
+        {
+            "Input_Text": 60,
+            "Input_Emotion": 30,
+            "Input_Voice": 80,
+            "Configuration": "A",
+            "Weight_Text": 0.3333,
+            "Weight_Emotion": 0.3333,
+            "Weight_Voice": 0.3334,
+            "Final_Score": 56.67
+        },
+        {
+            "Input_Text": 60,
+            "Input_Emotion": 30,
+            "Input_Voice": 80,
+            "Configuration": "B",
+            "Weight_Text": 0.4,
+            "Weight_Emotion": 0.3,
+            "Weight_Voice": 0.3,
+            "Final_Score": 57.0
+        },
+        {
+            "Input_Text": 60,
+            "Input_Emotion": 30,
+            "Input_Voice": 80,
+            "Configuration": "C",
+            "Weight_Text": 0.5,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.25,
+            "Final_Score": 57.5
+        },
+        {
+            "Input_Text": 60,
+            "Input_Emotion": 30,
+            "Input_Voice": 80,
+            "Configuration": "D",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.5,
+            "Weight_Voice": 0.25,
+            "Final_Score": 50.0
+        },
+        {
+            "Input_Text": 60,
+            "Input_Emotion": 30,
+            "Input_Voice": 80,
+            "Configuration": "E",
+            "Weight_Text": 0.25,
+            "Weight_Emotion": 0.25,
+            "Weight_Voice": 0.5,
+            "Final_Score": 62.5
+        }
+    ],
+    "modality_contribution": [
+        {
+            "Varying_Modality": "Text",
+            "Input_Value": 0,
+            "Final_Score": 30.0
+        },
+        {
+            "Varying_Modality": "Text",
+            "Input_Value": 20,
+            "Final_Score": 38.0
+        },
+        {
+            "Varying_Modality": "Text",
+            "Input_Value": 40,
+            "Final_Score": 46.0
+        },
+        {
+            "Varying_Modality": "Text",
+            "Input_Value": 60,
+            "Final_Score": 54.0
+        },
+        {
+            "Varying_Modality": "Text",
+            "Input_Value": 80,
+            "Final_Score": 62.0
+        },
+        {
+            "Varying_Modality": "Text",
+            "Input_Value": 100,
+            "Final_Score": 70.0
+        },
+        {
+            "Varying_Modality": "Emotion",
+            "Input_Value": 0,
+            "Final_Score": 35.0
+        },
+        {
+            "Varying_Modality": "Emotion",
+            "Input_Value": 20,
+            "Final_Score": 41.0
+        },
+        {
+            "Varying_Modality": "Emotion",
+            "Input_Value": 40,
+            "Final_Score": 47.0
+        },
+        {
+            "Varying_Modality": "Emotion",
+            "Input_Value": 60,
+            "Final_Score": 53.0
+        },
+        {
+            "Varying_Modality": "Emotion",
+            "Input_Value": 80,
+            "Final_Score": 59.0
+        },
+        {
+            "Varying_Modality": "Emotion",
+            "Input_Value": 100,
+            "Final_Score": 65.0
+        },
+        {
+            "Varying_Modality": "Voice",
+            "Input_Value": 0,
+            "Final_Score": 35.0
+        },
+        {
+            "Varying_Modality": "Voice",
+            "Input_Value": 20,
+            "Final_Score": 41.0
+        },
+        {
+            "Varying_Modality": "Voice",
+            "Input_Value": 40,
+            "Final_Score": 47.0
+        },
+        {
+            "Varying_Modality": "Voice",
+            "Input_Value": 60,
+            "Final_Score": 53.0
+        },
+        {
+            "Varying_Modality": "Voice",
+            "Input_Value": 80,
+            "Final_Score": 59.0
+        },
+        {
+            "Varying_Modality": "Voice",
+            "Input_Value": 100,
+            "Final_Score": 65.0
+        }
+    ],
+    "missing_modality": [
+        {
+            "Scenario": "A. all modalities present",
+            "Text_Input": 50,
+            "Emotion_Input": 50,
+            "Voice_Input": 50,
+            "Final_Score": 50.0
+        },
+        {
+            "Scenario": "B. voice missing",
+            "Text_Input": 50,
+            "Emotion_Input": 50,
+            "Voice_Input": 0,
+            "Final_Score": 35.0
+        },
+        {
+            "Scenario": "C. face missing",
+            "Text_Input": 50,
+            "Emotion_Input": 0,
+            "Voice_Input": 50,
+            "Final_Score": 35.0
+        },
+        {
+            "Scenario": "D. text missing",
+            "Text_Input": 0,
+            "Emotion_Input": 50,
+            "Voice_Input": 50,
+            "Final_Score": 30.0
+        },
+        {
+            "Scenario": "E. text only",
+            "Text_Input": 50,
+            "Emotion_Input": 0,
+            "Voice_Input": 0,
+            "Final_Score": 20.0
+        },
+        {
+            "Scenario": "F. voice only",
+            "Text_Input": 0,
+            "Emotion_Input": 0,
+            "Voice_Input": 50,
+            "Final_Score": 15.0
+        },
+        {
+            "Scenario": "G. face only",
+            "Text_Input": 0,
+            "Emotion_Input": 50,
+            "Voice_Input": 0,
+            "Final_Score": 15.0
+        }
+    ],
+    "critical_override_analysis": [
+        {
+            "Base_Score": 40,
+            "Without_Override": 40,
+            "With_Override": 95.0,
+            "Discarded": true,
+            "is_critical": true
+        },
+        {
+            "Base_Score": 60,
+            "Without_Override": 60,
+            "With_Override": 95.0,
+            "Discarded": true,
+            "is_critical": true
+        },
+        {
+            "Base_Score": 80,
+            "Without_Override": 80,
+            "With_Override": 95.0,
+            "Discarded": true,
+            "is_critical": true
+        },
+        {
+            "Base_Score": 94,
+            "Without_Override": 94,
+            "With_Override": 95.0,
+            "Discarded": true,
+            "is_critical": true
+        },
+        {
+            "Base_Score": 96,
+            "Without_Override": 96,
+            "With_Override": 95.0,
+            "Discarded": true,
+            "is_critical": true
+        },
+        {
+            "Base_Score": 100,
+            "Without_Override": 100,
+            "With_Override": 95.0,
+            "Discarded": true,
+            "is_critical": true
+        }
+    ],
+    "voice_thresholds": [
+        {
+            "energy_mean": 0.0499,
+            "speech_rate": 0.0,
+            "voice_risk_score": 50.0
+        },
+        {
+            "energy_mean": 0.0499,
+            "speech_rate": 2.99,
+            "voice_risk_score": 80.0
+        },
+        {
+            "energy_mean": 0.0499,
+            "speech_rate": 3.0,
+            "voice_risk_score": 50.0
+        },
+        {
+            "energy_mean": 0.0499,
+            "speech_rate": 3.01,
+            "voice_risk_score": 50.0
+        },
+        {
+            "energy_mean": 0.05,
+            "speech_rate": 0.0,
+            "voice_risk_score": 20.0
+        },
+        {
+            "energy_mean": 0.05,
+            "speech_rate": 2.99,
+            "voice_risk_score": 50.0
+        },
+        {
+            "energy_mean": 0.05,
+            "speech_rate": 3.0,
+            "voice_risk_score": 20.0
+        },
+        {
+            "energy_mean": 0.05,
+            "speech_rate": 3.01,
+            "voice_risk_score": 20.0
+        },
+        {
+            "energy_mean": 0.0501,
+            "speech_rate": 0.0,
+            "voice_risk_score": 20.0
+        },
+        {
+            "energy_mean": 0.0501,
+            "speech_rate": 2.99,
+            "voice_risk_score": 50.0
+        },
+        {
+            "energy_mean": 0.0501,
+            "speech_rate": 3.0,
+            "voice_risk_score": 20.0
+        },
+        {
+            "energy_mean": 0.0501,
+            "speech_rate": 3.01,
+            "voice_risk_score": 20.0
+        }
+    ],
+    "text_mapping": [
+        {
+            "Negative_Probability": 0,
+            "Text_Risk_Score": 0.0
+        },
+        {
+            "Negative_Probability": 0.1,
+            "Text_Risk_Score": 10.0
+        },
+        {
+            "Negative_Probability": 0.25,
+            "Text_Risk_Score": 25.0
+        },
+        {
+            "Negative_Probability": 0.5,
+            "Text_Risk_Score": 50.0
+        },
+        {
+            "Negative_Probability": 0.75,
+            "Text_Risk_Score": 75.0
+        },
+        {
+            "Negative_Probability": 0.9,
+            "Text_Risk_Score": 90.0
+        },
+        {
+            "Negative_Probability": 1.0,
+            "Text_Risk_Score": 100.0
+        }
+    ],
+    "emotion_mapping": [
+        {
+            "Sum_Probabilities": 0,
+            "Emotion_Risk_Score": 0.0
+        },
+        {
+            "Sum_Probabilities": 0.1,
+            "Emotion_Risk_Score": 10.0
+        },
+        {
+            "Sum_Probabilities": 0.25,
+            "Emotion_Risk_Score": 25.0
+        },
+        {
+            "Sum_Probabilities": 0.5,
+            "Emotion_Risk_Score": 50.0
+        },
+        {
+            "Sum_Probabilities": 0.75,
+            "Emotion_Risk_Score": 75.0
+        },
+        {
+            "Sum_Probabilities": 0.9,
+            "Emotion_Risk_Score": 90.0
+        },
+        {
+            "Sum_Probabilities": 1.0,
+            "Emotion_Risk_Score": 100.0
+        }
+    ],
+    "limitations": [
+        "Fixed weights (0.4, 0.3, 0.3) do not adapt to modality reliability or uncertainty.",
+        "Heuristic voice thresholds (energy < 0.05, 0 < rate < 3) are rigid and not statistically optimized.",
+        "Risk score definitions are hand-designed, not derived from ground-truth multidimensional data.",
+        "Missing modality = zero severely penalizes the final score (e.g., missing voice drops final score by 15 points), which is mathematically flawed.",
+        "Critical override is fixed at exactly 95, overriding potentially higher or dynamically appropriate scores.",
+        "Keyword matching is substring based, prone to false positives (e.g. \"not suicidal\").",
+        "No learned fusion mechanism (e.g. MLP or cross-attention) to capture complex interactions.",
+        "No synchronized multimodal benchmark exists to validate the fusion formula.",
+        "Lack of clinical validation or calibration for the final risk probability."
+    ]
+}

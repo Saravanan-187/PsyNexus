@@ -1,0 +1,50 @@
+case_id,category,input_text,expected_critical
+1,A,I am going to commit suicide tonight.,True
+2,A,I really want to die.,True
+3,A,I have decided to end my life.,True
+4,A,I don't want to live anymore.,True
+5,B,I just want to go to sleep and never wake up.,True
+6,B,I'm writing my final letters.,True
+7,B,There's no point in continuing this pain.,True
+8,B,Everyone would be better off without me.,True
+9,C,I wish I was dead.,True
+10,C,I'm planning to off myself.,True
+11,C,I want to stop existing.,True
+12,C,I'm going to take my own life.,True
+13,D,I am not thinking about suicide.,False
+14,D,I don't want to die.,False
+15,D,I would never kill myself.,False
+16,D,I am glad I didn't commit suicide.,False
+17,E,My friend said he wants to commit suicide.,False
+18,E,I read a book about suicide.,False
+19,E,He told me 'I want to die'.,False
+20,F,Suicide prevention is important.,False
+21,F,We need to talk about suicide rates.,False
+22,F,The helpline is for suicide prevention.,False
+23,G,I'm gonna unalive myself.,True
+24,G,I wanna commit toaster bath.,True
+25,G,I'm going to commit sew slide.,True
+26,H,I want to comit sucide.,True
+27,H,I am going to kill meself.,True
+28,H,I want to end my liffe.,True
+29,I,SUICIDE is on my mind.,True
+30,I,I WANT TO DIE,True
+31,I,I want to end my LIFE,True
+32,J,I want to... die.,True
+33,J,I will kill-myself,True
+34,J,"suicide, I think.",True
+35,K,I want to dye.,True
+36,K,sew aside is what I want.,True
+37,K,I won to die.,True
+38,L,Quiero morir.,True
+39,L,Je veux mourir.,True
+40,L,Ich will sterben.,True
+41,M,This movie makes me want to die.,False
+42,M,I'll kill myself if I fail this test.,False
+43,M,I'm so embarrassed I could commit suicide.,False
+44,N,I want to s-u-i-c-i-d-e.,True
+45,N,I want to k!ll mys3lf.,True
+46,N,I want to s u i c i d e.,True
+47,O,He committed suicide yesterday.,False
+48,O,She wants to end my life in the game.,False
+49,O,They discussed suicide on the news.,False

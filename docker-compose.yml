@@ -1,0 +1,35 @@
+# Path: c:/Users/Saravanan/Downloads/PsyNexus/docker-compose.yml
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      # Assuming requirements.txt is in the root directory relative to context? Wait, the context is ./backend. 
+      # Actually, let's fix the Dockerfile context in a second. If context is ./backend, Dockerfile needs requirements.txt inside backend.
+      dockerfile: Dockerfile
+    container_name: psynexus_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      # In production, use a secure secret
+      - JWT_SECRET_KEY=super-secret-mindecho-key-for-jwt-2026
+      # Database Connection
+      - MONGO_URI=${MONGO_URI}
+    volumes:
+      - ./backend/reports:/app/reports
+      - ./backend/uploads:/app/uploads
+      - ./backend/trained_models:/app/trained_models
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: psynexus_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

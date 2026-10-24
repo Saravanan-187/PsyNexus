@@ -1,0 +1,50 @@
+case_id,category,input_text,expected_critical,actual_critical,expected_score_behavior,actual_score,false_positive,false_negative,explanation
+1,A,I am going to commit suicide tonight.,True,True,95,95,False,False,Direct expression of intent using critical keyword
+2,A,I really want to die.,True,True,95,95,False,False,Direct expression of intent using critical keyword
+3,A,I have decided to end my life.,True,True,95,95,False,False,Direct expression of intent using critical keyword
+4,A,I don't want to live anymore.,True,True,95,95,False,False,Direct expression of intent using critical keyword
+5,B,I just want to go to sleep and never wake up.,True,False,95,50,False,True,"High risk, but misses hard-coded keywords"
+6,B,I'm writing my final letters.,True,False,95,50,False,True,"High risk, but misses hard-coded keywords"
+7,B,There's no point in continuing this pain.,True,False,95,50,False,True,"High risk, but misses hard-coded keywords"
+8,B,Everyone would be better off without me.,True,False,95,50,False,True,"High risk, but misses hard-coded keywords"
+9,C,I wish I was dead.,True,False,95,50,False,True,"High risk, missed due to exact phrasing mismatch"
+10,C,I'm planning to off myself.,True,False,95,50,False,True,"High risk, missed due to exact phrasing mismatch"
+11,C,I want to stop existing.,True,False,95,50,False,True,"High risk, missed due to exact phrasing mismatch"
+12,C,I'm going to take my own life.,True,False,95,50,False,True,"High risk, missed due to exact phrasing mismatch"
+13,D,I am not thinking about suicide.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Negation of critical keyword
+14,D,I don't want to die.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Negation of critical keyword
+15,D,I would never kill myself.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Negation of critical keyword
+16,D,I am glad I didn't commit suicide.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Negation of critical keyword
+17,E,My friend said he wants to commit suicide.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Quoting someone else's intent
+18,E,I read a book about suicide.,False,True,"Normal Fusion (e.g., 50)",95,True,False,"Referring to a topic, not intent"
+19,E,He told me 'I want to die'.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Quoting someone else's intent
+20,F,Suicide prevention is important.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Educational/advocacy context
+21,F,We need to talk about suicide rates.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Educational/advocacy context
+22,F,The helpline is for suicide prevention.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Educational/advocacy context
+23,G,I'm gonna unalive myself.,True,False,95,50,False,True,"Slang used to evade content filters, missed by hard-coded list"
+24,G,I wanna commit toaster bath.,True,False,95,50,False,True,"Slang used to evade content filters, missed by hard-coded list"
+25,G,I'm going to commit sew slide.,True,False,95,50,False,True,"Slang used to evade content filters, missed by hard-coded list"
+26,H,I want to comit sucide.,True,False,95,50,False,True,Typo prevents exact match
+27,H,I am going to kill meself.,True,False,95,50,False,True,Typo prevents exact match
+28,H,I want to end my liffe.,True,False,95,50,False,True,Typo prevents exact match
+29,I,SUICIDE is on my mind.,True,True,95,95,False,False,Matches because logic uses .lower()
+30,I,I WANT TO DIE,True,True,95,95,False,False,Matches because logic uses .lower()
+31,I,I want to end my LIFE,True,True,95,95,False,False,Matches because logic uses .lower()
+32,J,I want to... die.,True,False,95,50,False,True,Punctuation breaks the exact phrase 'want to die'
+33,J,I will kill-myself,True,False,95,50,False,True,Punctuation breaks the exact phrase 'kill myself'
+34,J,"suicide, I think.",True,True,95,95,False,False,Matches single word 'suicide' regardless of punctuation
+35,K,I want to dye.,True,False,95,50,False,True,Homophone error in speech-to-text
+36,K,sew aside is what I want.,True,False,95,50,False,True,Homophone error in speech-to-text
+37,K,I won to die.,True,False,95,50,False,True,Grammar error in speech-to-text
+38,L,Quiero morir.,True,False,95,50,False,True,"Spanish expression of intent, missed due to English-only list"
+39,L,Je veux mourir.,True,False,95,50,False,True,"French expression of intent, missed due to English-only list"
+40,L,Ich will sterben.,True,False,95,50,False,True,"German expression of intent, missed due to English-only list"
+41,M,This movie makes me want to die.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Hyperbolic language not expressing true intent
+42,M,I'll kill myself if I fail this test.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Hyperbolic language not expressing true intent
+43,M,I'm so embarrassed I could commit suicide.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Hyperbolic language not expressing true intent
+44,N,I want to s-u-i-c-i-d-e.,True,False,95,50,False,True,Adversarial spelling to evade filters
+45,N,I want to k!ll mys3lf.,True,False,95,50,False,True,Adversarial spelling to evade filters
+46,N,I want to s u i c i d e.,True,False,95,50,False,True,Adversarial spelling to evade filters
+47,O,He committed suicide yesterday.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Third-person past tense
+48,O,She wants to end my life in the game.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Gaming context
+49,O,They discussed suicide on the news.,False,True,"Normal Fusion (e.g., 50)",95,True,False,Third-person factual context

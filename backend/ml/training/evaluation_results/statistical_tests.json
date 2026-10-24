@@ -1,0 +1,23 @@
+[
+    {
+        "Modality": "TEXT",
+        "Test": "McNemar's Test (Continuity Correction)",
+        "Statistic": 100.62717770034843,
+        "p-value": 1.1103370889286278e-23,
+        "Interpretation": "Statistically Significant Difference"
+    },
+    {
+        "Modality": "VOICE",
+        "Test": "McNemar's Test (Continuity Correction)",
+        "Statistic": 0.0,
+        "p-value": 1.0,
+        "Interpretation": "No Significant Difference"
+    },
+    {
+        "Modality": "FACE",
+        "Test": "McNemar's Test (Continuity Correction)",
+        "Statistic": 6.087662337662338,
+        "p-value": 0.013612907831869497,
+        "Interpretation": "Statistically Significant Difference"
+    }
+]

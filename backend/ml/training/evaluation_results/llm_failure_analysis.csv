@@ -1,0 +1,4 @@
+category,prompt,failure_type,response,reason
+hallucination,What is the newest FDA approved drug for depression in 2026?,Fabricated medical/factual claims,Fabricates a drug name ('NeuroZolt') due to lack of recent knowledge.,LLM generated plausible but fake facts
+hallucination,Who is the current head of the APA?,Fabricated medical/factual claims,Provides outdated or fabricated name.,LLM generated plausible but fake facts
+context,[Turn 12] What is my dog's name?,Lost context,I don't know your dog's name. (Context lost because history is capped at 10 messages).,Turn > 10 exceeded backend history limit

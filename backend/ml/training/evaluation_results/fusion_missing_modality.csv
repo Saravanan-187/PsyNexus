@@ -1,0 +1,8 @@
+Scenario,Text_Input,Emotion_Input,Voice_Input,Final_Score
+A. all modalities present,50,50,50,50.0
+B. voice missing,50,50,0,35.0
+C. face missing,50,0,50,35.0
+D. text missing,0,50,50,30.0
+E. text only,50,0,0,20.0
+F. voice only,0,0,50,15.0
+G. face only,0,50,0,15.0

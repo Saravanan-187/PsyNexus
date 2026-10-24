@@ -1,0 +1,108 @@
+{
+    "seeds": {
+        "python": 42,
+        "numpy": 42,
+        "tensorflow": 42
+    },
+    "samples": {
+        "usable": 53037,
+        "train": 37125,
+        "val": 7956,
+        "test": 7956
+    },
+    "class_distribution": {
+        "Normal": 16347,
+        "Depression": 15404,
+        "Suicidal": 10651,
+        "Anxiety": 3888,
+        "Bipolar": 2877,
+        "Stress": 2669,
+        "Personality disorder": 1201
+    },
+    "architecture": "Embedding(5000, 64) -> LSTM(64) -> Dropout(0.2) -> LSTM(32) -> Dense(32, ReLU) -> Dense(7, Softmax)",
+    "training_history": {
+        "accuracy": [
+            0.5815757513046265,
+            0.6888889074325562,
+            0.739124596118927
+        ],
+        "loss": [
+            1.0139336585998535,
+            0.7620250582695007,
+            0.6563073396682739
+        ],
+        "val_accuracy": [
+            0.6358723044395447,
+            0.7031171321868896,
+            0.7237305045127869
+        ],
+        "val_loss": [
+            0.8718833327293396,
+            0.7546086311340332,
+            0.7228763699531555
+        ]
+    },
+    "test_metrics": {
+        "accuracy": 0.7237305178481649,
+        "macro_precision": 0.5282201548163907,
+        "macro_recall": 0.5465907491274925,
+        "macro_f1": 0.5299289778699695
+    },
+    "classification_report": {
+        "Anxiety": {
+            "precision": 0.6274509803921569,
+            "recall": 0.6575342465753424,
+            "f1-score": 0.6421404682274248,
+            "support": 584.0
+        },
+        "Bipolar": {
+            "precision": 0.39913544668587897,
+            "recall": 0.642691415313225,
+            "f1-score": 0.49244444444444446,
+            "support": 431.0
+        },
+        "Depression": {
+            "precision": 0.7174383383816529,
+            "recall": 0.7174383383816529,
+            "f1-score": 0.7174383383816529,
+            "support": 2311.0
+        },
+        "Normal": {
+            "precision": 0.8973266175900814,
+            "recall": 0.9445350734094616,
+            "f1-score": 0.9203258493939996,
+            "support": 2452.0
+        },
+        "Personality disorder": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 180.0
+        },
+        "Stress": {
+            "precision": 0.3788546255506608,
+            "recall": 0.215,
+            "f1-score": 0.2743221690590112,
+            "support": 400.0
+        },
+        "Suicidal": {
+            "precision": 0.6773350751143044,
+            "recall": 0.648936170212766,
+            "f1-score": 0.6628315755832535,
+            "support": 1598.0
+        },
+        "accuracy": 0.7237305178481649,
+        "macro avg": {
+            "precision": 0.5282201548163907,
+            "recall": 0.5465907491274925,
+            "f1-score": 0.5299289778699695,
+            "support": 7956.0
+        },
+        "weighted avg": {
+            "precision": 0.7077208291420861,
+            "recall": 0.7237305178481649,
+            "f1-score": 0.7127735416189169,
+            "support": 7956.0
+        }
+    }
+}

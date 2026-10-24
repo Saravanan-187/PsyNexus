@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>PsyNexus | Multimodal Mental Health Assessment</title>
+  <style>
+      body {
+        margin: 0;
+        background-color: #0f172a;
+      }
+      .preloader {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        width: 100vw;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .lottie-container {
+        width: 300px;
+        height: 300px;
+        filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.2));
+      }
+      .loading-text {
+        margin-top: 0px;
+        font-size: 1.1rem;
+        color: #94a3b8;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        animation: pulse-text 4s ease-in-out infinite;
+      }
+      @keyframes pulse-text {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+    </style>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+
+<body>
+  <div id="root">
+      <div class="preloader">
+        <div class="lottie-container">
+          <lottie-player src="/breathing_monkey.json" background="transparent" speed="1" loop autoplay></lottie-player>
+        </div>
+        <div class="loading-text">Inhale... Exhale...</div>
+      </div>
+    </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

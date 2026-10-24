@@ -1,0 +1,6 @@
+Asset,Threat Actor,Attack Surface,Current Control,Gap
+Mental-health transcripts & scores,External attacker,OpenRouter API transit,TLS encryption provided by OpenRouter HTTPS,Third-party holds sensitive mental health conversations
+Mental-health transcripts,External attacker,LLM Provider (OpenRouter/Meta),None (relies on provider policy),Data might be used for model training if not explicitly opted out via enterprise tier
+User Accounts,External attacker,Login Endpoint,Bcrypt hashing,No rate-limiting allows credential stuffing / brute forcing
+Generated Reports,Malicious authenticated user,Report Generation Endpoint,Requires JWT token,Missing authorization check (IDOR) allows iterating assessment_ids to generate PDFs for others
+Backend Server,External attacker,File Uploads,UUID renaming protects against Path Traversal,"No file size limits or strict MIME checking, risking DoS or malicious file hosting"

@@ -1,0 +1,10 @@
+Data,Source,Destination,Purpose,Local/External
+Audio Recording,Frontend Client,Backend (uploads/),Transcription and Feature Extraction,Local
+Audio File,Backend,Whisper Model (Local),Speech-to-Text,Local
+Facial Image,Frontend Client,Backend (uploads/),Emotion Analysis,Local
+Image File,Backend,DeepFace (Local),Facial Expression Scoring,Local
+Transcript Text,Backend,OpenRouter API (External),Generate conversational reply,External
+Chat History,Frontend Client,Backend,Contextual LLM reply,Local
+Chat History,Backend,OpenRouter API (External),Contextual LLM reply,External
+Risk Scores,Backend,MongoDB Atlas,Permanent Record Storage,External (if Cloud)
+Credentials (Hashed),Backend,MongoDB Atlas,Authentication,External (if Cloud)

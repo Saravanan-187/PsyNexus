@@ -1,0 +1,226 @@
+[
+    {
+        "Category": "Authentication",
+        "Control": "JWT authentication",
+        "Status": "IMPLEMENTED",
+        "Evidence": "auth.py: token_required decorator",
+        "Current Implementation": "Uses PyJWT with HS256",
+        "Gap": "None"
+    },
+    {
+        "Category": "Authentication",
+        "Control": "JWT expiration",
+        "Status": "IMPLEMENTED",
+        "Evidence": "auth.py: login()",
+        "Current Implementation": "Tokens expire in 24 hours",
+        "Gap": "No token revocation/blacklisting mechanism"
+    },
+    {
+        "Category": "Authentication",
+        "Control": "JWT validation",
+        "Status": "IMPLEMENTED",
+        "Evidence": "auth.py: token_required()",
+        "Current Implementation": "Checks signature and expiration",
+        "Gap": "None"
+    },
+    {
+        "Category": "Authentication",
+        "Control": "password hashing",
+        "Status": "IMPLEMENTED",
+        "Evidence": "auth.py: register()",
+        "Current Implementation": "Uses bcrypt.hashpw with salt",
+        "Gap": "None"
+    },
+    {
+        "Category": "Authentication",
+        "Control": "password requirements",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "auth.py: register()",
+        "Current Implementation": "No length or complexity checks enforced on the backend",
+        "Gap": "Users can set 1-character passwords"
+    },
+    {
+        "Category": "Authentication",
+        "Control": "login protection",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "auth.py",
+        "Current Implementation": "No rate limiting, CAPTCHA, or lockout policy",
+        "Gap": "Vulnerable to brute-force attacks"
+    },
+    {
+        "Category": "Authentication",
+        "Control": "logout/session invalidation",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "auth.py",
+        "Current Implementation": "No backend state for tokens",
+        "Gap": "Tokens remain valid until expiration even if user 'logs out' on frontend"
+    },
+    {
+        "Category": "Authorization",
+        "Control": "access own assessment records",
+        "Status": "IMPLEMENTED",
+        "Evidence": "database.py: fetch_history()",
+        "Current Implementation": "Queries by user_id",
+        "Gap": "None"
+    },
+    {
+        "Category": "Authorization",
+        "Control": "access own reports",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "assessment.py: generate_report()",
+        "Current Implementation": "Takes assessment_id blindly without verifying if the user owns that assessment",
+        "Gap": "IDOR vulnerability allowing report generation for other users"
+    },
+    {
+        "Category": "Authorization",
+        "Control": "role-based access control",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "database.py",
+        "Current Implementation": "No role fields on user schema",
+        "Gap": "No admin functionality securely isolated"
+    },
+    {
+        "Category": "Data in Transit",
+        "Control": "HTTPS/TLS",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "app.py: app.run()",
+        "Current Implementation": "Runs on plain HTTP (port 5000)",
+        "Gap": "Requires reverse proxy (nginx) for TLS in production"
+    },
+    {
+        "Category": "Data in Transit",
+        "Control": "CORS",
+        "Status": "PARTIALLY IMPLEMENTED",
+        "Evidence": "app.py",
+        "Current Implementation": "CORS configured but overly permissive ('origins': '*')",
+        "Gap": "Allows cross-origin requests from any domain"
+    },
+    {
+        "Category": "Data in Transit",
+        "Control": "secure cookies",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "auth.py",
+        "Current Implementation": "Token returned in JSON body",
+        "Gap": "Relies on frontend local storage, increasing XSS risk"
+    },
+    {
+        "Category": "Data at Rest",
+        "Control": "mental-health text",
+        "Status": "PARTIALLY IMPLEMENTED",
+        "Evidence": "database.py: get_assessment_schema()",
+        "Current Implementation": "Scores are stored in MongoDB. Transcripts are NOT explicitly stored in the assessment document.",
+        "Gap": "None"
+    },
+    {
+        "Category": "Data at Rest",
+        "Control": "audio files",
+        "Status": "IMPLEMENTED",
+        "Evidence": "chat.py",
+        "Current Implementation": "Audio saved temporarily to `uploads/` then deleted via `os.remove()` in finally block",
+        "Gap": "None, ephemeral storage is good for privacy"
+    },
+    {
+        "Category": "Data at Rest",
+        "Control": "facial images",
+        "Status": "IMPLEMENTED",
+        "Evidence": "chat.py",
+        "Current Implementation": "Image saved temporarily to `uploads/` then deleted",
+        "Gap": "None"
+    },
+    {
+        "Category": "Data at Rest",
+        "Control": "encryption at rest",
+        "Status": "NOT DETERMINABLE",
+        "Evidence": "settings.py",
+        "Current Implementation": "Depends entirely on MongoDB Atlas provider configuration",
+        "Gap": "Needs verification on Atlas console"
+    },
+    {
+        "Category": "Data at Rest",
+        "Control": "error disclosure",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "app.py: debug=True",
+        "Current Implementation": "Flask running in debug mode",
+        "Gap": "Exposes stack traces and environment variables on crash"
+    },
+    {
+        "Category": "Database Security",
+        "Control": "connection string storage",
+        "Status": "IMPLEMENTED",
+        "Evidence": "settings.py",
+        "Current Implementation": "Loads MONGO_URI from env vars",
+        "Gap": "None"
+    },
+    {
+        "Category": "Database Security",
+        "Control": "NoSQL injection protection",
+        "Status": "IMPLEMENTED",
+        "Evidence": "database.py",
+        "Current Implementation": "Uses PyMongo dict queries, preventing string-concatenation injection",
+        "Gap": "None"
+    },
+    {
+        "Category": "Key Management",
+        "Control": "hardcoded credentials",
+        "Status": "PARTIALLY IMPLEMENTED",
+        "Evidence": "settings.py",
+        "Current Implementation": "Uses os.getenv but provides insecure defaults (e.g. 'super-secret-key-mindecho')",
+        "Gap": "If .env is missing, the app boots with known insecure keys"
+    },
+    {
+        "Category": "File Upload",
+        "Control": "filename validation",
+        "Status": "PARTIALLY IMPLEMENTED",
+        "Evidence": "speech_service.py",
+        "Current Implementation": "Generates a new UUID filename to prevent path traversal, but uses user-provided extension blindly",
+        "Gap": "File extension not restricted (could save as .exe)"
+    },
+    {
+        "Category": "File Upload",
+        "Control": "file size limits",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "app.py",
+        "Current Implementation": "No MAX_CONTENT_LENGTH configured in Flask",
+        "Gap": "Vulnerable to Denial of Service via massive file uploads"
+    },
+    {
+        "Category": "File Upload",
+        "Control": "MIME validation",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "chat.py",
+        "Current Implementation": "Accepts any file uploaded in the 'audio' or 'image' form fields",
+        "Gap": "Could process malicious payloads"
+    },
+    {
+        "Category": "Biometric Data",
+        "Control": "DeepFace processing",
+        "Status": "IMPLEMENTED",
+        "Evidence": "emotion_service.py",
+        "Current Implementation": "Runs locally on the server using OpenCV/DeepFace. Does not call third-party APIs.",
+        "Gap": "None"
+    },
+    {
+        "Category": "Voice Data",
+        "Control": "Whisper processing",
+        "Status": "IMPLEMENTED",
+        "Evidence": "speech_service.py",
+        "Current Implementation": "Runs locally using openai-whisper 'base' model.",
+        "Gap": "None"
+    },
+    {
+        "Category": "Logging/Audit",
+        "Control": "audit log for access",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "database.py",
+        "Current Implementation": "No audit records generated for viewing or generating reports",
+        "Gap": "Cannot track unauthorized access"
+    },
+    {
+        "Category": "Data Deletion",
+        "Control": "delete account/assessments",
+        "Status": "NOT IMPLEMENTED",
+        "Evidence": "assessment.py, auth.py",
+        "Current Implementation": "No endpoints exist to delete an account or prior assessments",
+        "Gap": "Violates basic data privacy rights (e.g., GDPR Right to Erasure)"
+    }
+]

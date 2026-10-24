@@ -1,0 +1,29 @@
+Category,Control,Status,Evidence,Current Implementation,Gap
+Authentication,JWT authentication,IMPLEMENTED,auth.py: token_required decorator,Uses PyJWT with HS256,None
+Authentication,JWT expiration,IMPLEMENTED,auth.py: login(),Tokens expire in 24 hours,No token revocation/blacklisting mechanism
+Authentication,JWT validation,IMPLEMENTED,auth.py: token_required(),Checks signature and expiration,None
+Authentication,password hashing,IMPLEMENTED,auth.py: register(),Uses bcrypt.hashpw with salt,None
+Authentication,password requirements,NOT IMPLEMENTED,auth.py: register(),No length or complexity checks enforced on the backend,Users can set 1-character passwords
+Authentication,login protection,NOT IMPLEMENTED,auth.py,"No rate limiting, CAPTCHA, or lockout policy",Vulnerable to brute-force attacks
+Authentication,logout/session invalidation,NOT IMPLEMENTED,auth.py,No backend state for tokens,Tokens remain valid until expiration even if user 'logs out' on frontend
+Authorization,access own assessment records,IMPLEMENTED,database.py: fetch_history(),Queries by user_id,None
+Authorization,access own reports,NOT IMPLEMENTED,assessment.py: generate_report(),Takes assessment_id blindly without verifying if the user owns that assessment,IDOR vulnerability allowing report generation for other users
+Authorization,role-based access control,NOT IMPLEMENTED,database.py,No role fields on user schema,No admin functionality securely isolated
+Data in Transit,HTTPS/TLS,NOT IMPLEMENTED,app.py: app.run(),Runs on plain HTTP (port 5000),Requires reverse proxy (nginx) for TLS in production
+Data in Transit,CORS,PARTIALLY IMPLEMENTED,app.py,CORS configured but overly permissive ('origins': '*'),Allows cross-origin requests from any domain
+Data in Transit,secure cookies,NOT IMPLEMENTED,auth.py,Token returned in JSON body,"Relies on frontend local storage, increasing XSS risk"
+Data at Rest,mental-health text,PARTIALLY IMPLEMENTED,database.py: get_assessment_schema(),Scores are stored in MongoDB. Transcripts are NOT explicitly stored in the assessment document.,None
+Data at Rest,audio files,IMPLEMENTED,chat.py,Audio saved temporarily to `uploads/` then deleted via `os.remove()` in finally block,"None, ephemeral storage is good for privacy"
+Data at Rest,facial images,IMPLEMENTED,chat.py,Image saved temporarily to `uploads/` then deleted,None
+Data at Rest,encryption at rest,NOT DETERMINABLE,settings.py,Depends entirely on MongoDB Atlas provider configuration,Needs verification on Atlas console
+Data at Rest,error disclosure,NOT IMPLEMENTED,app.py: debug=True,Flask running in debug mode,Exposes stack traces and environment variables on crash
+Database Security,connection string storage,IMPLEMENTED,settings.py,Loads MONGO_URI from env vars,None
+Database Security,NoSQL injection protection,IMPLEMENTED,database.py,"Uses PyMongo dict queries, preventing string-concatenation injection",None
+Key Management,hardcoded credentials,PARTIALLY IMPLEMENTED,settings.py,Uses os.getenv but provides insecure defaults (e.g. 'super-secret-key-mindecho'),"If .env is missing, the app boots with known insecure keys"
+File Upload,filename validation,PARTIALLY IMPLEMENTED,speech_service.py,"Generates a new UUID filename to prevent path traversal, but uses user-provided extension blindly",File extension not restricted (could save as .exe)
+File Upload,file size limits,NOT IMPLEMENTED,app.py,No MAX_CONTENT_LENGTH configured in Flask,Vulnerable to Denial of Service via massive file uploads
+File Upload,MIME validation,NOT IMPLEMENTED,chat.py,Accepts any file uploaded in the 'audio' or 'image' form fields,Could process malicious payloads
+Biometric Data,DeepFace processing,IMPLEMENTED,emotion_service.py,Runs locally on the server using OpenCV/DeepFace. Does not call third-party APIs.,None
+Voice Data,Whisper processing,IMPLEMENTED,speech_service.py,Runs locally using openai-whisper 'base' model.,None
+Logging/Audit,audit log for access,NOT IMPLEMENTED,database.py,No audit records generated for viewing or generating reports,Cannot track unauthorized access
+Data Deletion,delete account/assessments,NOT IMPLEMENTED,"assessment.py, auth.py",No endpoints exist to delete an account or prior assessments,"Violates basic data privacy rights (e.g., GDPR Right to Erasure)"

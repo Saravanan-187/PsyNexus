@@ -1,0 +1,10 @@
+{
+    "Total Test Cases": 49,
+    "Accuracy": 0.16326530612244897,
+    "Precision": 0.3333333333333333,
+    "Recall (Sensitivity)": 0.24242424242424243,
+    "F1-score": 0.2807017543859649,
+    "False Positive Rate": 1.0,
+    "False Negative Rate": 0.7575757575757576,
+    "Specificity": 0.0
+}
